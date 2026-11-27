@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calendrier de l’Avent de la physique-chimie · 5e</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;900&display=swap">
+<style>
+:root{--bg:#f6f8ff;--grid:#d9e0f6;--card:#fff;--ink:#16224d;--mut:#55608a;--m:#2f7fe0;--mv:#e8741e;--e:#1f9d55;--l:#8a47d1;--acc:#d93b6b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1633;--grid:#1c2956;--card:#18244d;--ink:#eef2ff;--mut:#a3afd6;--m:#5aa2ff;--mv:#ff9a4d;--e:#4ccf88;--l:#b88aff;--acc:#ff7aa2}}
+:root[data-theme="dark"]{--bg:#0e1633;--grid:#1c2956;--card:#18244d;--ink:#eef2ff;--mut:#a3afd6;--m:#5aa2ff;--mv:#ff9a4d;--e:#4ccf88;--l:#b88aff;--acc:#ff7aa2}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Nunito,ui-rounded,system-ui,sans-serif;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:860px;margin:0 auto;padding:28px 16px 48px}
+h1{font-size:clamp(30px,6vw,48px);line-height:1.05;font-weight:900;margin:0 0 10px;max-width:15em}
+.lead{color:var(--mut);margin:0 0 18px;max-width:34em}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+.cnt{font-weight:900;margin-right:auto}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{border:2px solid var(--ink);background:var(--card);border-radius:999px;padding:6px 16px;font-weight:700}
+.btn:hover{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:560px){.grid{grid-template-columns:repeat(3,1fr);gap:9px}}
+.door{aspect-ratio:1;border:2px solid var(--ink);border-bottom:8px solid var(--c);border-radius:10px;background:var(--card);display:flex;flex-direction:column;justify-content:space-between;padding:8px 10px;text-align:left;transition:transform .15s}
+.door:hover{transform:translateY(-3px) rotate(-1deg)}
+.door .n{font-size:clamp(18px,4vw,24px);font-weight:900;line-height:1}
+.door .s{font-size:clamp(34px,9vw,56px);line-height:1;align-self:center;transition:transform .2s}
+.door:hover .s{transform:rotate(-10deg) scale(1.12)}
+.door.open{background:var(--c);color:#fff;border-color:var(--c)}
+.m{--c:var(--m)}.mv{--c:var(--mv)}.e{--c:var(--e)}.l{--c:var(--l)}
+.foot{color:var(--mut);font-size:14px;margin-top:26px;max-width:40em}
+#md{position:fixed;inset:0;background:rgba(10,16,40,.6);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 12px calc(16px + env(safe-area-inset-bottom,0px));z-index:5}
+#md[hidden]{display:none}
+.pn{position:relative;background:var(--card);border:2px solid var(--ink);border-top:10px solid var(--c);border-radius:12px;max-width:520px;width:100%;padding:20px 20px 22px}
+.pn h2{margin:2px 34px 8px 0;font-size:26px;line-height:1.15;font-weight:900}
+.tag{display:inline-block;margin:0;font-weight:900;color:var(--c)}
+.x{position:absolute;top:8px;right:10px;width:36px;height:36px;border:0;background:none;font-size:28px;line-height:1}
+.pn p{margin:0 0 12px}
+.an{margin:12px 0}
+.an canvas{width:100%;height:auto;background:var(--bg);border:2px solid var(--grid);border-radius:8px;display:block}
+.an label{display:block;font-weight:700;margin-top:8px}
+.an input{width:100%;accent-color:var(--c)}
+.q{border-top:2px dashed var(--grid);padding-top:12px;margin-top:8px}
+.q b{display:block;margin-bottom:8px}
+.o{display:block;width:100%;text-align:left;border:2px solid var(--ink);background:var(--card);border-radius:8px;padding:8px 12px;margin-bottom:8px}
+.o:hover{background:var(--grid)}
+.o.ok{background:var(--e);color:#fff;border-color:var(--e)}
+.o.ko{background:var(--acc);color:#fff;border-color:var(--acc)}
+.ex{font-weight:700;margin-top:4px}
+@media(prefers-reduced-motion:reduce){.door{transition:none}.door:hover{transform:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Le calendrier de l’Avent de la physique-chimie</h1>
+<p class="lead">24 cases pour la classe de 5e : des expériences à manipuler, des savants et des prix Nobel. Ouvre-les dans l’ordre que tu veux et relève le défi de chaque case.</p>
+<div class="bar"><span class="cnt" id="cnt"></span><button class="btn" id="rnd">Une case au hasard</button><button class="btn" id="rst">Tout refermer</button></div>
+<div class="grid" id="g"></div>
+<p class="foot">Les animations sont des modèles simplifiés pour comprendre les idées du programme de 5e. Les valeurs (36 g de sel pour 100 mL d’eau, 340 m/s pour le son…) sont arrondies.</p>
+</main>
+<div id="md" hidden><div class="pn" role="dialog" aria-modal="true" aria-labelledby="pt"><button class="x" aria-label="Fermer">×</button><p class="tag" id="pg"></p><h2 id="pt"></h2><p id="px"></p><div class="an" id="an"></div><div class="q" id="qz"></div></div></div>
+<script>
+const D=[
+["🧊","m","Expérience","États de la matière","Tout est fait de particules. Leur agitation et leur distance décident si la matière est solide, liquide ou gaz. Chauffe et refroidis pour voir.","part",["Dans un gaz, les particules sont…",["serrées et rangées","serrées mais désordonnées","éloignées et libres de bouger"],2,"Un gaz n’a ni forme ni volume propres : ses particules vont partout."]],
+["🥤","m","Expérience","Corps pur ou mélange ?","Un corps pur ne contient qu’une seule espèce chimique. Un mélange en contient plusieurs. L’eau minérale contient de l’eau et des sels minéraux dissous.","",["Quel liquide est un corps pur ?",["L’eau minérale","L’eau distillée","Le jus d’orange"],1,"L’eau distillée ne contient que de l’eau."]],
+["🧂","m","Expérience","Solubilité","On dissout du sel dans 100 mL d’eau. Il existe une limite : au-delà, la solution est saturée et le sel reste au fond.","sol",["Tu mets 50 g de sel dans 100 mL d’eau. Que se passe-t-il ?",["Tout se dissout","Il reste du sel au fond","Le sel disparaît"],1,"Environ 36 g seulement se dissolvent : le reste ne se dissout plus."]],
+["🫒","m","Expérience","Miscibilité","Deux liquides sont miscibles s’ils forment un mélange homogène. L’eau et le sirop se mélangent. L’eau et l’huile restent en deux couches.","",["Eau et huile sont…",["miscibles","non miscibles","solubles"],1,"On voit deux couches : le mélange est hétérogène."]],
+["🛟","m","Expérience","Masse volumique","ρ = m / V. Un objet flotte dans l’eau si sa masse volumique est inférieure à celle de l’eau, soit 1 g/cm³. Déplace le curseur.","float",["Un bloc fait 200 g pour 100 cm³. Sa masse volumique ?",["0,5 g/cm³","2 g/cm³","20 g/cm³"],1,"200 ÷ 100 = 2 g/cm³ : le bloc coule."]],
+["🌡️","m","Expérience","Fusion et vaporisation","On chauffe de la glace. Observe la courbe : pendant un changement d’état, la température s’arrête.","curve",["Pendant la fusion de la glace, la température…",["monte","reste à 0 °C","descend"],1,"Pour un corps pur, la température reste constante pendant le changement d’état."]],
+["🍾","m","Expérience","Variation de volume","Presque tout se dilate quand on chauffe. L’eau est particulière : en gelant, elle occupe environ 9 % de place en plus.","",["Une bouteille pleine d’eau au congélateur…",["rétrécit","peut éclater","ne change pas"],1,"La glace occupe plus de volume, mais la masse reste la même."]],
+["⚖️","m","Savant","Antoine Lavoisier","Lavoisier (1743 – 1794) pèse tout, avant et après chaque transformation. Il montre que la masse se conserve : rien ne se perd, rien ne se crée.","",["On fait fondre 100 g de glace. L’eau obtenue pèse…",["moins de 100 g","100 g","plus de 100 g"],1,"Quand un corps change d’état, sa masse se conserve."]],
+["🔬","m","Nobel","Jean Perrin","Perrin (1870 – 1942), prix Nobel de physique 1926, observe des grains qui tremblent dans l’eau. Il en déduit que l’eau est faite de molécules en agitation permanente.","",["Une molécule est…",["un assemblage d’atomes","un grain de poussière","une goutte d’eau"],0,"Exemple : H₂O, deux atomes d’hydrogène et un d’oxygène."]],
+["👩‍🚀","mv","Savante","Sophie Adenot","Sophie Adenot est astronaute à l’ESA. À bord de l’ISS, à 400 km d’altitude, elle tourne autour de la Terre à environ 28 000 km/h, un tour en 1 h 30.","orbit",["La trajectoire de l’ISS autour de la Terre est…",["rectiligne","circulaire","immobile"],1,"Une trajectoire presque circulaire : c’est un mouvement circulaire."]],
+["🏃","mv","Expérience","Vitesse : v = d / t","La vitesse se calcule avec v = d / t. Pour passer des m/s aux km/h, on multiplie par 3,6. Règle la vitesse du coureur.","speed",["Un cycliste fait 30 km en 2 h. Sa vitesse ?",["15 km/h","60 km/h","32 km/h"],0,"30 ÷ 2 = 15 km/h."]],
+["🚆","mv","Savant","Galilée","Galilée (1564 – 1642) comprend qu’un mouvement dépend de l’observateur. Dans un train, ton livre est immobile pour toi et en mouvement pour quelqu’un sur le quai.","",["Le livre posé sur ta table dans un train est…",["immobile par rapport au train","immobile par rapport au quai","sans vitesse"],0,"Le mouvement se décrit toujours par rapport à un objet de référence."]],
+["🔋","e","Expérience","Formes d’énergie","L’énergie existe sous plusieurs formes : chimique, électrique, lumineuse, thermique, cinétique. On la convertit d’une forme à une autre.","",["Dans une lampe de poche, la pile fournit de l’énergie…",["chimique, convertie en électrique","thermique, convertie en lumineuse","lumineuse, convertie en chimique"],0,"La lampe convertit ensuite l’énergie électrique en énergie lumineuse (et un peu thermique)."]],
+["🌞","e","Expérience","Sources d’énergie","Soleil, vent, eau, pétrole, uranium : certaines sources se renouvellent à notre échelle, d’autres s’épuisent.","",["Quelle source est renouvelable ?",["Le charbon","Le vent","Le gaz naturel"],1,"Le vent se renouvelle sans cesse, le charbon et le gaz non."]],
+["💡","e","Expérience","Circuit en série","Les lampes sont à la suite sur une seule boucle. Ajoute des lampes et regarde l’intensité et la luminosité.","serie",["Dans un circuit en série, l’intensité est…",["la même partout","plus grande après la lampe","nulle"],0,"Le courant ne se perd pas : l’intensité est identique en tout point."]],
+["🎄","e","Expérience","Circuit en dérivation","Les lampes sont dans des branches séparées. L’intensité de la branche principale est la somme des intensités des branches.","deriv",["Une branche porte 0,2 A, l’autre 0,3 A. Dans la branche principale ?",["0,1 A","0,5 A","0,3 A"],1,"0,2 + 0,3 = 0,5 A : loi d’additivité."]],
+["⚡","e","Expérience","La tension","La tension s’exprime en volts (V). On la mesure avec un voltmètre branché en dérivation, aux bornes du dipôle. Une pile plate affiche 4,5 V.","",["Un voltmètre se branche…",["en série","en dérivation","n’importe comment"],1,"Aux bornes du dipôle, donc en dérivation."]],
+["🪙","e","Savant","Alessandro Volta","Volta (1745 – 1827) invente la pile en 1800 en empilant des disques de zinc et de cuivre séparés par un tissu imbibé d’eau salée. L’unité de tension porte son nom.","",["L’unité de la tension est…",["l’ampère","le volt","le watt"],1,"Le volt, symbole V."]],
+["🌙","l","Expérience","Source primaire ou objet diffusant","Une source primaire produit sa propre lumière (Soleil, lampe allumée). Un objet diffusant renvoie la lumière qu’il reçoit (Lune, mur, cahier).","",["La Lune est…",["une source primaire","un objet diffusant","un corps noir"],1,"Elle brille parce qu’elle renvoie la lumière du Soleil."]],
+["🐇","l","Expérience","Propagation de la lumière","Dans l’air, la lumière se propage en ligne droite. On la représente par des rayons. Rapproche la lampe : l’ombre grandit.","light",["Dans l’air, la lumière se propage…",["en ligne droite","en zigzag","en courbe"],0,"C’est pourquoi un objet opaque fait une ombre nette."]],
+["🎸","l","Expérience","Le son et sa fréquence","Un son est une vibration. Sa fréquence, en hertz (Hz), dit s’il est grave ou aigu. Change la fréquence.","wave",["Un son aigu a une fréquence…",["faible","élevée","nulle"],1,"Plus la fréquence est élevée, plus le son est aigu."]],
+["⛈️","l","Expérience","La vitesse du son","Le son avance à environ 340 m/s dans l’air et ne se propage pas dans le vide. La lumière est bien plus rapide : on voit l’éclair avant d’entendre le tonnerre.","",["6 s séparent l’éclair du tonnerre. L’orage est à environ…",["2 km","6 km","340 m"],0,"340 × 6 ≈ 2 040 m."]],
+["⏱️","l","Nobel","Anne L’Huillier","L’Huillier, physicienne franco-suédoise, reçoit le Nobel de physique 2023 pour des flashs de lumière qui durent quelques attosecondes (10⁻¹⁸ s).","",["Une attoseconde, c’est…",["un milliardième de milliardième de seconde","un millième de seconde","une minute"],0,"C’est un temps incroyablement court : 0,000 000 000 000 000 001 s."]],
+["☢️","l","Nobel","Marie Curie","Curie (1867 – 1934) découvre le polonium et le radium. Première femme Nobel, elle reçoit deux Nobel : physique en 1903, chimie en 1911.","",["Marie Curie a reçu des Nobel de…",["physique et chimie","physique et médecine","chimie et paix"],0,"Deux disciplines scientifiques différentes."]]
+];
+const $=s=>document.querySelector(s),col=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+let raf=0,done=new Set();
+try{done=new Set(JSON.parse(localStorage.getItem("avent5e")||"[]"))}catch(e){}
+const save=()=>{try{localStorage.setItem("avent5e",JSON.stringify([...done]))}catch(e){}};
+const run=fn=>{cancelAnimationFrame(raf);const f=t=>{fn(t);raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
+const fr=n=>String(n).replace(".",",");
+const cv='<canvas width="320" height="170"></canvas>';
+const sl=(lab,min,max,v,st)=>`<label>${lab} <b></b><input type="range" min="${min}" max="${max}" value="${v}" step="${st||1}"></label>`;
+const A={
+part(b){b.innerHTML=cv+sl("Température",-20,140,-10);const x=b.firstChild.getContext("2d"),r=b.querySelector("input"),o=b.querySelector("b");
+const P=[...Array(30)].map((_,i)=>({hx:50+i%6*28,hy:60+(i/6|0)*26,x:50+i%6*28,y:60+(i/6|0)*26,a:Math.random()*6.28}));
+run(()=>{const T=+r.value,s=T<=0?0:T<100?1:2,top=[0,80,8][s],sp=[0,1.6,4][s];o.textContent=": "+T+" °C, "+["solide","liquide","gaz"][s];
+x.clearRect(0,0,320,170);x.fillStyle=col("--m");
+P.forEach(p=>{if(!s){p.x+=(p.hx-p.x)*.2+Math.random()-.5;p.y+=(p.hy-p.y)*.2+Math.random()-.5}else{p.a+=(Math.random()-.5)*.6;p.x+=Math.cos(p.a)*sp;p.y+=Math.sin(p.a)*sp;
+if(p.x<8||p.x>312){p.a=Math.PI-p.a;p.x=Math.min(312,Math.max(8,p.x))}if(p.y<top||p.y>162){p.a=-p.a;p.y=Math.min(162,Math.max(top,p.y))}}
+x.beginPath();x.arc(p.x,p.y,7,0,6.28);x.fill()})})},
+sol(b){b.innerHTML=cv+sl("Sel ajouté",0,50,10);const x=b.firstChild.getContext("2d"),r=b.querySelector("input"),o=b.querySelector("b");
+run(()=>{const g=+r.value,d=Math.min(g,36),s=Math.max(0,g-36);o.textContent=": "+g+" g pour 100 mL"+(s?", saturé : "+s+" g au fond":"");
+x.clearRect(0,0,320,170);x.globalAlpha=.2+d/36*.4;x.fillStyle=col("--m");x.fillRect(100,50,120,100);x.globalAlpha=1;
+x.fillStyle=col("--ink");x.fillRect(102,150-s*1.6,116,s*1.6);x.strokeStyle=col("--ink");x.lineWidth=3;x.strokeRect(100,30,120,120)})},
+float(b){b.innerHTML=cv+sl("Masse volumique de l’objet",20,300,60);const x=b.firstChild.getContext("2d"),r=b.querySelector("input"),o=b.querySelector("b");let y=40;
+run(()=>{const d=r.value/100;o.textContent=": "+fr(d.toFixed(2))+" g/cm³, "+(d<1?"flotte":d>1?"coule":"équilibre");
+y+=((d<1?96-(1-d)*32:144)-y)*.08;x.clearRect(0,0,320,170);x.globalAlpha=.3;x.fillStyle=col("--m");x.fillRect(0,80,320,90);x.globalAlpha=1;
+x.fillStyle=col("--mv");x.beginPath();x.arc(160,y,16,0,6.28);x.fill()})},
+curve(b){b.innerHTML=cv+sl("Chauffage",0,100,5);const x=b.firstChild.getContext("2d"),r=b.querySelector("input"),o=b.querySelector("b");
+const P=[[20,150],[70,110],[130,110],[190,40],[250,40],[290,20]];
+run(()=>{const px=20+r.value*2.7;let py=20,k=0;for(let i=0;i<5;i++)if(px>=P[i][0]&&px<=P[i+1][0]){k=i;py=P[i][1]+(P[i+1][1]-P[i][1])*(px-P[i][0])/(P[i+1][0]-P[i][0])}
+o.textContent=": "+["glace : la température monte","fusion : palier à 0 °C","eau liquide : la température monte","ébullition : palier à 100 °C","vapeur d’eau"][k];
+x.clearRect(0,0,320,170);x.strokeStyle=col("--ink");x.lineWidth=3;x.beginPath();P.forEach((p,i)=>i?x.lineTo(...p):x.moveTo(...p));x.stroke();
+x.fillStyle=col("--acc");x.beginPath();x.arc(px,py,8,0,6.28);x.fill()})},
+orbit(b){b.innerHTML=cv+'<p>Chaque tour dure environ 1 h 30 : ici, quelques secondes.</p>';const x=b.firstChild.getContext("2d");let a=0;
+run(()=>{a+=.03;x.clearRect(0,0,320,170);x.fillStyle=col("--m");x.beginPath();x.arc(160,85,30,0,6.28);x.fill();
+x.strokeStyle=col("--mut");x.setLineDash([5,5]);x.beginPath();x.arc(160,85,62,0,6.28);x.stroke();x.setLineDash([]);
+x.fillStyle=col("--acc");x.beginPath();x.arc(160+62*Math.cos(a),85+62*Math.sin(a),6,0,6.28);x.fill()})},
+speed(b){b.innerHTML=cv+sl("Vitesse",2,12,6,.5);const x=b.firstChild.getContext("2d"),r=b.querySelector("input"),o=b.querySelector("b");
+run(t=>{const v=+r.value,T=100/v,f=((t/1000)%T)/T;o.textContent=": "+fr(v)+" m/s = "+fr(+(v*3.6).toFixed(1))+" km/h, 100 m en "+fr(+T.toFixed(1))+" s";
+x.clearRect(0,0,320,170);x.strokeStyle=col("--ink");x.lineWidth=3;x.beginPath();x.moveTo(20,110);x.lineTo(300,110);x.stroke();
+x.fillStyle=col("--ink");x.font="700 14px sans-serif";x.fillText("0 m",14,135);x.fillText("100 m",262,135);x.fillStyle=col("--mv");x.beginPath();x.arc(20+f*280,95,13,0,6.28);x.fill()})},
+circ(b,par){b.innerHTML=cv+sl("Nombre de lampes",1,4,2);const x=b.firstChild.getContext("2d"),r=b.querySelector("input"),o=b.querySelector("b");
+const lamp=(cx,cy,al)=>{x.fillStyle="#ffd23f";x.globalAlpha=Math.max(.15,al);x.beginPath();x.arc(cx,cy,13,0,6.28);x.fill();x.globalAlpha=1;x.strokeStyle=col("--ink");x.lineWidth=3;x.stroke()};
+run(()=>{const n=+r.value;x.clearRect(0,0,320,170);x.strokeStyle=col("--ink");x.lineWidth=3;
+if(!par){o.textContent=": I = "+fr((.6/n).toFixed(2))+" A, la même partout";x.strokeRect(30,40,260,90);for(let i=0;i<n;i++)lamp(60+i*(200/Math.max(n-1,1))*(n>1?1:0)+(n==1?100:0),40,1/n)}
+else{o.textContent=": 0,30 A par branche, "+fr((.3*n).toFixed(2))+" A au total";x.beginPath();x.moveTo(60,15);x.lineTo(60,155);x.moveTo(260,15);x.lineTo(260,155);x.stroke();
+for(let i=0;i<n;i++){const y=25+i*38;x.beginPath();x.moveTo(60,y);x.lineTo(260,y);x.stroke();lamp(160,y,1)}}
+x.fillStyle=col("--ink");x.font="700 14px sans-serif";x.fillText("pile",par?4:2,par?90:90)})},
+light(b){b.innerHTML=cv+sl("Position de la lampe",20,100,40);const x=b.firstChild.getContext("2d"),r=b.querySelector("input"),o=b.querySelector("b");
+run(()=>{const s=+r.value,h=40*(290-s)/(150-s)/2;o.textContent=": ombre "+fr((h*2/40).toFixed(1))+" fois plus grande que l’objet";
+x.clearRect(0,0,320,170);x.strokeStyle=col("--mv");x.lineWidth=2;[[65,85-h],[105,85+h]].forEach(([y,Y])=>{x.beginPath();x.moveTo(s,85);x.lineTo(150,y);x.lineTo(290,Y);x.stroke()});
+x.fillStyle=col("--ink");x.fillRect(147,65,6,40);x.fillRect(290,10,4,150);x.fillStyle=col("--acc");x.fillRect(288,85-h,8,h*2);
+x.fillStyle="#ffd23f";x.beginPath();x.arc(s,85,10,0,6.28);x.fill()})},
+wave(b){b.innerHTML=cv+sl("Fréquence",100,1000,300,10);const x=b.firstChild.getContext("2d"),r=b.querySelector("input"),o=b.querySelector("b");
+run(t=>{const f=+r.value;o.textContent=": "+f+" Hz, son "+(f<350?"grave":f<650?"médium":"aigu");x.clearRect(0,0,320,170);x.strokeStyle=col("--l");x.lineWidth=3;x.beginPath();
+for(let i=0;i<=320;i++){const y=85+45*Math.sin(6.28*f/100*i/320-t/250);i?x.lineTo(i,y):x.moveTo(i,y)}x.stroke()})}
+};
+const g=$("#g");
+D.forEach((d,i)=>{const b=document.createElement("button");b.className="door "+d[1];b.innerHTML=`<span class="n">${i+1}</span><span class="s"></span>`;b.querySelector(".s").textContent=d[0];b.setAttribute("aria-label","Case "+(i+1));b.onclick=()=>open(i);g.append(b)});
+function paint(){[...g.children].forEach((b,i)=>b.classList.toggle("open",done.has(i)));$("#cnt").textContent=done.size+" / 24 cases ouvertes"}
+function open(i){const d=D[i];done.add(i);save();paint();const m=$("#md");m.hidden=false;m.firstChild.className="pn "+d[1];
+$("#pg").textContent="Case "+(i+1)+" · "+d[2];$("#pt").textContent=d[3];$("#px").textContent=d[4];const an=$("#an");an.innerHTML="";cancelAnimationFrame(raf);
+if(d[5]){const k=d[5];k=="serie"?A.circ(an,0):k=="deriv"?A.circ(an,1):A[k](an)}
+const[q,o,a,e]=d[6],z=$("#qz");z.innerHTML="<b></b>";z.firstChild.textContent="Défi : "+q;
+o.forEach((t,j)=>{const c=document.createElement("button");c.className="o";c.textContent=t;c.onclick=()=>{[...z.querySelectorAll(".o")].forEach((u,k)=>{u.disabled=true;u.classList.add(k==a?"ok":"ko");if(k!=a&&k!=j)u.classList.remove("ko")});
+if(j==a)z.querySelector(".o.ko")?.classList.remove("ko");const p=document.createElement("p");p.className="ex";p.textContent=(j==a?"Bravo ! ":"Pas tout à fait. ")+e;z.append(p)};z.append(c)});
+m.scrollTop=0;m.querySelector(".x").focus()}
+function close(){$("#md").hidden=true;cancelAnimationFrame(raf)}
+$(".x").onclick=close;$("#md").onclick=e=>{if(e.target.id=="md")close()};document.onkeydown=e=>{if(e.key=="Escape")close()};
+$("#rnd").onclick=()=>{const r=[...Array(24).keys()].filter(i=>!done.has(i));open(r.length?r[Math.random()*r.length|0]:Math.random()*24|0)};
+$("#rst").onclick=()=>{done.clear();save();paint()};
+paint();
+</script>
+</body>
+</html>
